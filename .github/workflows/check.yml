@@ -1,0 +1,45 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Check JavaScript
+        run: |
+          node --check gui-server.js
+          node --check gui.js
+          node --test tests/smoke.test.js
+      - name: Check Windows PowerShell scripts
+        shell: powershell
+        run: |
+          Get-ChildItem -File *.ps1 | ForEach-Object {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors) { throw ($parseErrors | Out-String) }
+          }
+      - name: Check distribution archive
+        shell: powershell
+        run: |
+          & .\package.ps1
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = Get-ChildItem ..\pdd-video-downloader-distribution-*.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          $zip = [IO.Compression.ZipFile]::OpenRead($archive.FullName)
+          try {
+            $expected = @('run.bat', 'run.ps1', 'ensure-node.ps1', 'gui-server.js', 'gui.html', 'gui.css', 'gui.js', 'README.md', 'LICENSE', 'CHANGELOG.md')
+            if (Compare-Object ($expected | Sort-Object) ($zip.Entries.FullName | Sort-Object)) { throw 'Unexpected distribution files' }
+          } finally { $zip.Dispose() }

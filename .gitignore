@@ -1,0 +1,17 @@
+# Browser profiles contain cookies and account sessions.
+.edge-profile*/
+.runtime/
+node_modules/
+Downloads/
+downloads/
+dist/
+*.mp4
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拼多多视频下载器</title>
+  <link rel="stylesheet" href="/gui.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOCAL DOWNLOADER</p>
+        <h1>拼多多视频下载器</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="shutdown" class="button exit" type="button">⏻ 退出工具</button>
+        <button id="login" class="button secondary" type="button">登录拼多多</button>
+      </div>
+    </header>
+
+    <section class="composer">
+      <div class="section-heading">
+        <div>
+          <h2>添加视频链接</h2>
+          <p>每行一个拼多多商品或评价链接，支持批量下载</p>
+        </div>
+        <button id="clipboard" class="button secondary" type="button">从剪贴板读取</button>
+      </div>
+      <textarea id="urls" placeholder="粘贴一个或多个拼多多商品或评价链接，每行一个"></textarea>
+      <div class="actions">
+        <span id="hint" class="muted">文件将自动保存到“下载”文件夹</span>
+        <div>
+          <button id="clear" class="button ghost" type="button">清空列表</button>
+          <button id="start" class="button primary" type="button">开始下载</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="queue-section">
+      <div class="section-heading compact">
+        <h2>下载队列 <span id="count" class="count">0</span></h2>
+        <span id="overall" class="muted" aria-live="polite">等待添加链接</span>
+      </div>
+      <div id="queue" class="queue" aria-live="polite">
+        <div class="empty"><span class="empty-icon">↓</span><p>还没有下载任务</p><span>添加商品或评价链接后，任务会显示在这里</span></div>
+      </div>
+    </section>
+    <p id="error" class="error" role="alert"></p>
+  </main>
+  <script src="/gui.js"></script>
+</body>
+</html>
